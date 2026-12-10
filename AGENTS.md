@@ -21,12 +21,12 @@ scripts/        smoke tests
 ## Rules (binding)
 
 - No server-side custody of keys or seeds. The relay never receives an OTP seed or a wallet private key.
-- Accept only the event kinds Quantbit uses; document the list and keep it current with the desktop client.
+- Accept only the event kinds Quantbit uses; the list lives in `docs/operations.md` and must stay current with the desktop client.
 - No request-body logging. Bound event size, rate per IP and retention.
 - Testnet and synthetic fixtures only. Never publish real messages, addresses or personal data in tests or logs.
 - Do not use the names Qryptum, QryptSafe, QryptAir or QRYPT in configuration, UI or copy.
 - Do not claim post-quantum protection for the transport. Shield Wrap v0 is classical (NIP-44/NIP-17) until the hybrid suite ships.
-- Deployment to Railway or a VPS is owner-run. Prepare commands and configuration; do not deploy from an agent session.
+- Testnet infrastructure may be deployed with the Railway CLI when the owner asks; never point production DNS or a public announcement at a new relay without explicit approval.
 
 ## Commands
 
