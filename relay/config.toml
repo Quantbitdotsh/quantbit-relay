@@ -1,0 +1,45 @@
+[info]
+# Advertised relay URL. Set to the Railway-generated domain or relay.quantbit.sh.
+relay_url = "wss://relay.quantbit.sh/"
+name = "quantbit-relay"
+description = "Quantbit relay for Shield Wrap envelopes and private messages. Relay acceptance is not delivery."
+
+[database]
+data_directory = "/data"
+
+[network]
+address = "0.0.0.0"
+port = 8080
+# Railway terminates TLS at its edge and forwards the client address here.
+remote_ip_header = "x-forwarded-for"
+
+[options]
+reject_future_seconds = 1800
+
+[limits]
+# Server-wide event rate; the platform edge handles per-IP abuse limits.
+messages_per_sec = 5
+subscriptions_per_min = 30
+max_blocking_threads = 16
+max_event_bytes = 65536
+max_ws_message_bytes = 65536
+max_ws_frame_bytes = 65536
+broadcast_buffer = 4096
+event_persist_buffer = 2048
+max_event_tags = 200
+max_content_length = 65536
+max_subscriptions = 8
+max_subid_length = 100
+max_limit = 500
+default_limit = 200
+# Reject events older than 30 days and newer than 30 minutes.
+created_at_lower_limit = 2592000
+created_at_upper_limit = 1800
+# Quantbit kinds only: NIP-17 gift wrap, ephemeral channel events, presence.
+event_kind_allowlist = [1059, 20000, 20001]
+
+[authorization]
+# NIP-42 is accepted and advertised; it is not required while the desktop
+# client has no AUTH flow. Enable nip42_dms when the gateway ships AUTH.
+nip42_auth = true
+nip42_dms = false

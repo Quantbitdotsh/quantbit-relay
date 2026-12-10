@@ -1,0 +1,6 @@
+data/
+node_modules/
+relay-data/
+*.db
+*.db-wal
+*.db-shm
